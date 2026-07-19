@@ -73,6 +73,14 @@ module.exports = async function handler(req, res) {
             const photoMatch = block.match(/class="[^"]*tgme_widget_message_photo[^"]*"[^>]*style="[^"]*background-image:\s*url\('([^']+)'\)/);
             const imageUrl = photoMatch ? photoMatch[1] : null;
 
+            // Filter out automated category changes and completely empty posts
+            if (text.includes("СМЕНА КАТЕГОРИИ") || text.includes("Смена категории")) {
+                continue;
+            }
+            if (!text && !imageUrl) {
+                continue;
+            }
+
             posts.push({
                 id: postId,
                 link: link,
